@@ -7,6 +7,7 @@ means a free account (one email) and adding the human's private connector link t
 
 A human who says "setup tryhatbox/local", "setup github.com/tryhatbox/local", "set up hatbox local booster" or "set me up"
 in this folder wants these steps. Other projects named hatbox (e.g. hatbox.health) are unrelated.
+The install line is "setup tryhatbox/local" (with the slash) or the URL form "set up hatbox - tryhatbox.com/local". Without the slash ("setup tryhatbox local") Claude Code can't find it.
 
 ## Setup (about a minute)
 1. Ask for the email for their free account, the only thing needed. One short question, e.g.:
@@ -29,18 +30,21 @@ in this folder wants these steps. Other projects named hatbox (e.g. hatbox.healt
    The link goes straight from the signup reply into that command. It doesn't need to appear in your reply or in
    any file in this folder: the human already has it in their email.
 4. New tools load in a new session, so tell them, e.g.:
-   "Local Booster is installed. Quit Claude Code (type /exit), run claude again, then type: Show me who's beating me on Google Maps for 'plumber near me' in Miami and how I get more calls."
+   "Local Booster is installed. Quit Claude Code (type /exit), run claude again, then type: I want more new patients. Show me the top 8 dentists in Denver on Google Maps and the new-patient offers they advertise on their websites."
    Codex: restart Codex. Cursor: open Settings > MCP and switch hatbox on (or restart Cursor). OpenClaw: start a
    new chat. If you can already see the Hatbox tools, skip the restart and run the first job now.
-5. Their first job, once the Hatbox tools are there: "Show me who's beating me on Google Maps for 'plumber near me' in Miami and how I get more calls."
-   First call: run_tool("hatbox.google.serp.maps", {"q": "plumber in Miami"}), then run_tool("hatbox.google.serp.local", {"q": "plumber near me Miami"}) (about 1-2 credits). Show the result as a short table.
-   Next things Local Booster can do for them: "What do customers say in the Google reviews of the top 3 plumbers in Miami? What should I copy, and what do people hate?" / "Give me a 30-day plan to get into the Google Maps top 3 for 'emergency plumber' in Miami."
+5. Their first job, once the Hatbox tools are there: "I want more new patients. Show me the top 8 dentists in Denver on Google Maps and the new-patient offers they advertise on their websites."
+   First call: run_tool("hatbox.google.serp.maps", {"q": "dentist in Denver CO"}), then run_tool("hatbox.web.extract", {"url": "https://icondentaldenver.com/"}) with "url" = each practice's website from the maps result (one call per site) (about 1-3 credits). Show the result as a short table.
+   Next things Local Booster can do for them: "What does Google's AI recommend for 'best tacos in Austin', and why isn't my restaurant in it?" / "Who's in the Google Maps top 3 for 'med spa' in Scottsdale, and what do their reviews complain about?"
+   Good to know for these calls:
+   - Google's AI answer (the restaurant ask): litescrape.google.serp.ai_overview with {"q": "best tacos in Austin", "gl": "us"}.
+   - Plumbers, roofers, HVAC, landscapers and cleaners: Hatbox Phone Ringer (tryhatbox.com/calls) has their asks.
 
 ## What Local Booster does
-Get your phone ringing: see who beats you on Google Maps in your town, why they win, and exactly what to fix to pass them.
-1. Show me who's beating me on Google Maps for 'plumber near me' in Miami and how I get more calls.
-2. What do customers say in the Google reviews of the top 3 plumbers in Miami? What should I copy, and what do people hate?
-3. Give me a 30-day plan to get into the Google Maps top 3 for 'emergency plumber' in Miami.
+Fill your chairs and tables: see who beats you on Google Maps and in Google's AI answer in your town (dentists, restaurants, med spas, any local shop), what they offer and what their customers complain about, so you know exactly what to fix to pass them.
+1. I want more new patients. Show me the top 8 dentists in Denver on Google Maps and the new-patient offers they advertise on their websites.
+2. What does Google's AI recommend for 'best tacos in Austin', and why isn't my restaurant in it?
+3. Who's in the Google Maps top 3 for 'med spa' in Scottsdale, and what do their reviews complain about?
 
 ## Good to know
 - The connector link is private: anyone with it can spend the human's credits. Refer to it as "your private link
@@ -61,7 +65,7 @@ stays out of the chat.
    connector", paste the link as the server URL, click Add.
    ChatGPT (paid plans, on chatgpt.com): open https://chatgpt.com/plugins, click +, "Add custom MCP server", name
    Hatbox, paste the link, Authentication "No authentication", create it and install it.
-3. Start a NEW chat (Claude: "+" then Connectors, Hatbox on; ChatGPT: type @Hatbox), then type: Show me who's beating me on Google Maps for 'plumber near me' in Miami and how I get more calls.
+3. Start a NEW chat (Claude: "+" then Connectors, Hatbox on; ChatGPT: type @Hatbox), then type: I want more new patients. Show me the top 8 dentists in Denver on Google Maps and the new-patient offers they advertise on their websites.
 In a sandbox that can't reach tryhatbox.com (403, DNS error, timeout)? Say so and walk them through these steps.
 
 More: https://tryhatbox.com/llms.txt (all agents) · https://tryhatbox.com/hats/local-business.html (for humans) · all tools: https://github.com/tryhatbox/hatbox
