@@ -1,0 +1,18 @@
+{
+  "name": "hatbox-local",
+  "version": "1.0.0",
+  "description": "Get your phone ringing: see who beats you on Google Maps in your town, why they win, and exactly what to fix to pass them. Say \"set up hatbox local booster\" after installing.",
+  "author": {
+    "name": "Hatbox",
+    "url": "https://tryhatbox.com"
+  },
+  "homepage": "https://tryhatbox.com/local",
+  "repository": "https://github.com/tryhatbox/local",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "hatbox",
+    "mcp",
+    "local-seo"
+  ]
+}

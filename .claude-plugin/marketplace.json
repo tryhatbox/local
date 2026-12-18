@@ -1,0 +1,17 @@
+{
+  "name": "hatbox-local",
+  "owner": {
+    "name": "Hatbox",
+    "url": "https://tryhatbox.com"
+  },
+  "plugins": [
+    {
+      "name": "hatbox-local",
+      "source": "./",
+      "description": "Get your phone ringing: see who beats you on Google Maps in your town, why they win, and exactly what to fix to pass them. Say \"set up hatbox local booster\" after installing."
+    }
+  ],
+  "metadata": {
+    "description": "Hatbox Local Booster by tryhatbox.com: Get your phone ringing: see who beats you on Google Maps in your town, why they win, and exactly what to fix to pass them. Say \"set up hatbox local booster\" after installing."
+  }
+}
